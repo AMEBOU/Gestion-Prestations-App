@@ -1,13 +1,71 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a2b"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>VVS GESTION &amp; PLANNING</title></head>
-<body><aside class="sidebar"><div class="brand"><span class="brandmark">P</span><div><b>PRESTATIONS</b><small>GESTION & PLANNING</small></div></div><nav><button class="nav active" data-page="dashboard">â–¦ <span>Tableau de bord</span></button><button class="nav" data-page="orders">â–¤ <span>Commandes</span></button><button class="nav" data-page="calendar">â–¦ <span>Calendrier</span></button><button class="nav" data-page="team">â™™ <span>Ã‰quipe</span></button><button class="nav" data-page="settings">âš™ <span>ParamÃ¨tres</span></button></nav><div class="sidefoot"><span class="dot"></span> Espace de travail local <small>Version initiale</small></div></aside>
-<main><header><div><div class="eyebrow">VVS GESTION &amp; PLANNING</div><h1 id="pageTitle">Tableau de bord</h1></div><div class="head-actions"><span class="today" id="today"></span><button class="primary" id="addTop">ï¼‹ Nouvelle commande</button></div></header>
-<section id="dashboard" class="page active"><div class="welcome"><div><div class="eyebrow gold">VOTRE ACTIVITÃ‰ EN UN COUP Dâ€™Å’IL</div><h2>Bonjour ! <span>PrÃªt Ã  organiser lâ€™Ã©motion ?</span></h2><p>Suivez vos prestations et gardez le contrÃ´le de chaque commande.</p></div><div class="welcome-icon">âœ¦</div></div><div class="stats"><article class="stat"><span>Prestations aujourdâ€™hui</span><strong id="sToday">0</strong><small>Ã€ rÃ©aliser aujourdâ€™hui</small></article><article class="stat"><span>Pour demain</span><strong id="sTomorrow">0</strong><small>Prestations programmÃ©es</small></article><article class="stat"><span>En attente</span><strong id="sPending">0</strong><small>Commandes Ã  suivre</small></article><article class="stat"><span>RÃ©alisÃ©es</span><strong id="sDone">0</strong><small>Prestations terminÃ©es</small></article></div><div class="dashgrid"><article class="panel"><div class="panelhead"><div><h3>Prochaines prestations</h3><p>Votre planning Ã  venir</p></div><button class="textbtn" data-goto="calendar">Voir le calendrier â†’</button></div><div id="upcoming" class="empty">Aucune prestation programmÃ©e.</div></article><article class="panel amount"><div class="eyebrow gold">VOLUME DES COMMANDES ACTIVES</div><div class="money" id="sAmount">0 F</div><p>Montant des commandes non annulÃ©es</p><div class="goldline"></div><div class="amountbottom"><span>Commandes enregistrÃ©es</span><b id="sCount">0</b></div></article></div></section>
-<section id="orders" class="page"><div class="toolbar"><input id="search" placeholder="Rechercher un client, une option, un lieuâ€¦"><select id="filter"><option value="">Tous les statuts</option><option>En attente</option><option>RÃ©alisÃ©e</option><option>AnnulÃ©e</option></select><button class="primary" id="addOrders">ï¼‹ Nouvelle commande</button></div><div class="panel tablewrap"><table><thead><tr><th>CLIENT</th><th>PRESTATION</th><th>DATE & HEURE</th><th>LIEU</th><th>MONTANT</th><th>STATUT</th><th></th></tr></thead><tbody id="ordersBody"></tbody></table><div id="ordersEmpty" class="empty">Aucune commande. Ajoutez votre premiÃ¨re prestation.</div></div></section>
-<section id="calendar" class="page"><div class="panel"><div class="panelhead"><div><h3>Planning des prestations</h3><p>Prestations classÃ©es par date</p></div><button class="primary" id="addCalendar">ï¼‹ Ajouter</button></div><div id="calendarList" class="calendarlist empty">Aucune prestation programmÃ©e.</div></div></section>
-<section id="team" class="page"><div class="panel"><div class="panelhead"><div><h3>Votre Ã©quipe</h3><p>PrÃ©paration des accÃ¨s collaborateurs</p></div><button class="primary" id="addMember">ï¼‹ Ajouter un membre</button></div><div id="teamList"></div><p class="notice">Cette premiÃ¨re version conserve les donnÃ©es sur cet appareil. Les comptes sÃ©curisÃ©s et le partage entre collaborateurs seront activÃ©s avec la base de donnÃ©es en ligne.</p></div></section>
-<section id="settings" class="page"><div class="panel settings"><h3>ParamÃ¨tres de lâ€™application</h3><div class="settingrow"><div><b>Devise</b><p>Devise utilisÃ©e pour les commandes</p></div><strong>FCFA (XOF)</strong></div><div class="settingrow"><div><b>Fuseau horaire</b><p>Heure locale des prestations</p></div><strong>Africa / LomÃ© (UTC+0)</strong></div><div class="settingrow"><div><b>Google Agenda</b><p>Connexion et synchronisation automatique</p></div><button class="secondary" id="enableAlerts">Activer les alertes</button></div><div class="settingrow"><div><b>Sauvegarde des donnÃ©es</b><p>Exporter ou restaurer les commandes</p></div><div><button class="secondary" id="export">Exporter JSON</button> <label class="secondary filebtn">Importer JSON<input type="file" id="importFile" accept="application/json"></label></div></div><div class="settingrow"><div><b>Installation</b><p>Installer lâ€™application sur cet appareil si le navigateur le permet</p></div><button class="secondary" id="install">Installer lâ€™application</button></div><p class="notice">Version de dÃ©marrage : stockage local au navigateur. Ne videz pas les donnÃ©es du navigateur sans avoir exportÃ© une sauvegarde.</p></div></section>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2b">
+<meta name="description" content="Gestion et planning des prestations VVS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>VVS GESTION &amp; PLANNING</title>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brandmark">V</span><div><b>VVS GESTION</b><small>&amp; PLANNING</small></div></div>
+  <nav>
+    <button class="nav active" data-page="dashboard">⌂ <span>Tableau de bord</span></button>
+    <button class="nav" data-page="orders">▤ <span>Commandes</span></button>
+    <button class="nav" data-page="calendar">▦ <span>Planning</span></button>
+    <button class="nav" data-page="team">♧ <span>Équipe</span></button>
+    <button class="nav" data-page="settings">⚙ <span>Paramètres</span></button>
+  </nav>
+  <div class="sidefoot"><span class="dot"></span> Espace de travail local<small>VVS GESTION &amp; PLANNING</small></div>
+</aside>
+<main>
+<header><div><div class="eyebrow">VVS GESTION &amp; PLANNING</div><h1 id="pageTitle">Tableau de bord</h1></div><div class="head-actions"><span class="today" id="today"></span><button class="primary" id="addTop">+ Nouvelle commande</button></div></header>
+<section id="dashboard" class="page active">
+  <div class="welcome"><div><div class="eyebrow gold">VOTRE ACTIVITÉ EN UN COUP D’ŒIL</div><h2>Un planning clair. <span>Une organisation maîtrisée.</span></h2><p>Retrouvez vos commandes et suivez chaque prestation au même endroit.</p></div><div class="welcome-icon">VVS</div></div>
+  <div class="stats">
+    <article class="stat"><span>Prestations aujourd’hui</span><strong id="sToday">0</strong><small>À réaliser aujourd’hui</small></article>
+    <article class="stat"><span>Pour demain</span><strong id="sTomorrow">0</strong><small>Prestations programmées</small></article>
+    <article class="stat"><span>En attente</span><strong id="sPending">0</strong><small>Commandes à suivre</small></article>
+    <article class="stat"><span>Réalisées</span><strong id="sDone">0</strong><small>Prestations terminées</small></article>
+  </div>
+  <div class="dashgrid">
+    <article class="panel"><div class="panelhead"><div><h3>Prochaines prestations</h3><p>Les prochains rendez-vous enregistrés</p></div><button class="textbtn" data-goto="calendar">Voir le planning →</button></div><div id="upcoming" class="empty">Aucune prestation à venir.</div></article>
+    <article class="panel amount"><div class="eyebrow gold">MONTANT DES COMMANDES ACTIVES</div><div class="money" id="sAmount">0 FCFA</div><p>Total des commandes non annulées</p><div class="goldline"></div><div class="amountbottom"><span>Commandes enregistrées</span><b id="sCount">0</b></div></article>
+  </div>
+</section>
+<section id="orders" class="page">
+  <div class="toolbar"><input id="search" placeholder="Rechercher un client, une prestation ou un lieu"><select id="filter"><option value="">Tous les statuts</option><option>En attente</option><option>Réalisée</option><option>Annulée</option></select><button class="primary" id="addOrders">+ Nouvelle commande</button></div>
+  <div class="panel tablewrap"><table><thead><tr><th>CLIENT</th><th>PRESTATION</th><th>DATE DE PRESTATION</th><th>DATE DE SAISIE</th><th>LIEU</th><th>MONTANT</th><th>STATUT</th><th>ACTIONS</th></tr></thead><tbody id="ordersBody"></tbody></table><div id="ordersEmpty" class="empty">Aucune commande enregistrée. Ajoutez votre première prestation.</div></div>
+</section>
+<section id="calendar" class="page"><div class="panel"><div class="panelhead"><div><h3>Planning des prestations</h3><p>Prestations classées par date et par heure</p></div><button class="primary" id="addCalendar">+ Ajouter</button></div><div id="calendarList" class="calendarlist empty">Aucune prestation programmée.</div></div></section>
+<section id="team" class="page"><div class="panel"><div class="panelhead"><div><h3>Votre équipe</h3><p>Préparation des accès collaborateurs</p></div><button class="primary" id="addMember">+ Ajouter un membre</button></div><div id="teamList"></div><p class="notice">Les comptes sécurisés et le partage des commandes entre collaborateurs nécessitent encore la connexion à une base de données en ligne.</p></div></section>
+<section id="settings" class="page"><div class="panel settings"><h3>Paramètres de l’application</h3>
+  <div class="settingrow"><div><b>Devise</b><p>Devise utilisée pour les commandes</p></div><strong>FCFA (XOF)</strong></div>
+  <div class="settingrow"><div><b>Fuseau horaire</b><p>Heure locale des prestations</p></div><strong>Lomé (UTC+0)</strong></div>
+  <div class="settingrow"><div><b>Rappels</b><p>Notifications locales, si autorisées sur cet appareil</p></div><button class="secondary" id="enableAlerts">Activer les alertes</button></div>
+  <div class="settingrow"><div><b>Sauvegarde des données</b><p>Exporter ou restaurer les commandes</p></div><div><button class="secondary" id="export">Exporter</button> <label class="secondary filebtn">Importer<input type="file" id="importFile" accept="application/json"></label></div></div>
+  <div class="settingrow"><div><b>Installation</b><p>Installer l’application sur cet appareil</p></div><button class="secondary" id="install">Installer l’application</button></div>
+  <p class="notice">La version actuelle conserve les données dans le navigateur de cet appareil. Exportez régulièrement une sauvegarde.</p>
+</div></section>
 </main>
-<div class="modalback" id="modal"><form class="modal" id="orderForm"><div class="modalhead"><div><div class="eyebrow gold">NOUVELLE PRESTATION</div><h2 id="modalTitle">Enregistrer une commande</h2></div><button type="button" class="close" id="close">Ã—</button></div><input type="hidden" id="editId"><div class="formgrid"><label>Nom du client *<input id="client" required placeholder="Nom et prÃ©nom"></label><label>Option / prestation *<input id="option" required placeholder="Ex. Option 4 â€” Surprise"></label><label>Date de prestation *<input id="date" type="date" required></label><label>Heure *<input id="time" type="time" required></label><label>Lieu de prestation<input id="place" placeholder="Adresse ou lieu"></label><label>Langue<input id="language" placeholder="FranÃ§ais"></label><label>Montant (FCFA)<input id="amount" type="number" min="0" step="1" placeholder="0"></label><label>NumÃ©ro complice<input id="phone" placeholder="+228â€¦"></label><label class="wide">Autre dÃ©tail<textarea id="detail" rows="2" placeholder="Informations utilesâ€¦"></textarea></label><label class="wide">Cadeaux au choix<input id="gifts" placeholder="Bouquet, montre personnalisÃ©eâ€¦"></label><label>Statut<select id="status"><option>En attente</option><option>RÃ©alisÃ©e</option><option>AnnulÃ©e</option></select></label></div><div class="modalfoot"><button type="button" class="secondary" id="cancel">Annuler</button><button class="primary" type="submit">Enregistrer la commande</button></div></form></div>
-<div class="toast" id="toast"></div><script src="app.js"></script></body></html>
-
+<div class="modalback" id="modal"><form class="modal" id="orderForm"><div class="modalhead"><div><div class="eyebrow gold">NOUVELLE PRESTATION</div><h2 id="modalTitle">Enregistrer une commande</h2></div><button type="button" class="close" id="close" aria-label="Fermer">×</button></div>
+<input type="hidden" id="editId">
+<div class="formgrid">
+<label>Nom du client *<input id="client" required placeholder="Nom et prénom"></label>
+<label>Option / prestation *<input id="option" required placeholder="Ex. Surprise romantique"></label>
+<label>Date de prestation *<input id="date" type="date" required></label>
+<label>Heure de prestation *<input id="time" type="time" required></label>
+<label>Lieu de prestation<input id="place" placeholder="Adresse ou lieu"></label>
+<label>Langue<input id="language" placeholder="Français"></label>
+<label>Montant (FCFA)<input id="amount" type="number" min="0" step="1" placeholder="0"></label>
+<label>Numéro du complice<input id="phone" placeholder="+228 ..."></label>
+<label class="wide">Autre détail<textarea id="detail" rows="2" placeholder="Informations utiles"></textarea></label>
+<label class="wide">Cadeaux au choix<input id="gifts" placeholder="Bouquet, montre personnalisée..."></label>
+<label>Statut<select id="status"><option>En attente</option><option>Réalisée</option><option>Annulée</option></select></label>
+</div><div class="modalfoot"><button type="button" class="secondary" id="cancel">Annuler</button><button class="primary" type="submit">Enregistrer la commande</button></div></form></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
